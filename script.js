@@ -1,8 +1,9 @@
 const output = document.getElementById("output");
+const input = [1, 2, 3, 4];
 
 function getNumbers() {
   return new Promise((resolve) => {
-    setTimeout(() => resolve([1, 2, 3, 4]), 3000);
+    setTimeout(() => resolve(input), 3000);
   });
 }
 
@@ -28,7 +29,3 @@ function doubleEvens(evensPromise) {
   });
 }
 
-getNumbers().then((arr) => {
-  const evensPromise = filterOdds(arr);
-  return doubleEvens(evensPromise);
-});
