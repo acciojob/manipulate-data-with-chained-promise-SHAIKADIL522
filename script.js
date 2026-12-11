@@ -6,28 +6,29 @@ function getNumbers() {
   });
 }
 
-function filterOdds(arr, start) {
+function filterOdds(arr) {
   return new Promise((resolve) => {
     setTimeout(() => {
       const evens = arr.filter((n) => n % 2 === 0);
       output.textContent = evens.join(",");
       resolve(evens);
-    }, 1000 - (Date.now() - start));
+    }, 1000);
   });
 }
 
-function doubleEvens(arr, start) {
+function doubleEvens(evensPromise) {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const doubled = arr.map((n) => n * 2);
-      output.textContent = doubled.join(",");
-      resolve(doubled);
-    }, 2000 - (Date.now() - start));
+      evensPromise.then((evens) => {
+        const doubled = evens.map((n) => n * 2);
+        output.textContent = doubled.join(",");
+        resolve(doubled);
+      });
+    }, 2000);
   });
 }
 
-getNumbers()
-  .then((arr) => {
-    const start = Date.now();
-    return filterOdds(arr, start).then((evens) => doubleEvens(evens, start));
-  });
+getNumbers().then((arr) => {
+  const evensPromise = filterOdds(arr);
+  return doubleEvens(evensPromise);
+});
